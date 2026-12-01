@@ -75,11 +75,15 @@ jobs:
       - name: List Build Artifacts
         run: ls -lh target/
 
-      # Step 11: Upload Build Artifact
+            # Step 11: Upload Build Artifact
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
+        with:
+          name: maven-build-artifact
+          path: target/*.war
+          retention-days: 7
 
-              # Step 12: Check Docker Version
+      # Step 12: Check Docker Version
       - name: Check Docker Version
         run: docker --version
 
@@ -112,7 +116,3 @@ jobs:
         run: |
           docker push ajayreddy773/gitactions:${{ github.run_number }}
           docker push ajayreddy773/gitactions:latest
-        with:
-          name: maven-build-artifact
-          path: target/*.war
-          retention-days: 7
