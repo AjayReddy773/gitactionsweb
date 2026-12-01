@@ -36,7 +36,7 @@
 </build>
 <distributionManagement>
 <repository>
-<id>releases</id>
+<id>nexus-releases</id>
 <url>http://54.169.225.147:8081/repository/maven-releases</url>
 </repository>
 </distributionManagement>
