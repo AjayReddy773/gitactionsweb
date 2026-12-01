@@ -46,17 +46,23 @@ jobs:
       # Step 6: Maven Compile
       - name: Maven Compile
         run: mvn compile
-        # Step 7: Maven Test
+
+      # Step 7: Maven Test
       - name: Maven Test
         run: mvn test
 
       # Step 8: SonarQube Analysis
-      - name: SonarQube Code Analysis
+            # Step 5: SonarQube Analysis and Nexus Deployment
+      - name: Build Analyze and Deploy
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
         run: |
-          mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          mvn -s settings.xml clean verify \
+            org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            deploy \
             -Dsonar.projectKey=webcaluclator \
             -Dsonar.host.url=$SONAR_HOST_URL \
             -Dsonar.token=$SONAR_TOKEN
@@ -76,6 +82,3 @@ jobs:
           name: maven-build-artifact
           path: target/*.war
           retention-days: 7
-      # Step 7: Maven Test
-      - name: Maven Test
-        run: mvn test
