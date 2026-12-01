@@ -37,7 +37,7 @@
 <distributionManagement>
 <repository>
 <id>releases</id>
-<url>http://binary.ibm.com/nexus/content/repositories/releases</url>
+<url>http://54.169.225.147:8081/repository/maven-releases</url>
 </repository>
 </distributionManagement>
 </project>
